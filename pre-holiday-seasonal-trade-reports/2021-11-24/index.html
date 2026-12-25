@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <title>Thanksgiving (11/24/2021) Pre Holiday Trade | Seasonal Trades</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"></script>
+    <style>
+        /* Below 768px the sidebar sits above the report at full width */
+        @media (min-width: 768px) {
+            .sidebar { width: 320px; }
+            #report { min-width: 0; } /* lets wide tables scroll instead of stretching the page */
+        }
+    </style>
+</head>
+<body>
+<header class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+        <span class="navbar-brand">Seasonal Trades</span>
+    </div>
+</header>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Outside #report, so it stays in place while reports are swapped, including by the back button -->
+        <aside class="col-md-auto sidebar py-3 border-end" hx-get="../nav.html" hx-trigger="load"></aside>
+        <main id="report" hx-history-elt class="col-md py-2">
+            
+    <nav style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
+        <ol class="breadcrumb mt-2">
+            <li class="breadcrumb-item"><a href="../" hx-boost="true" hx-target="#report" hx-select="#report"
+                                           hx-swap="outerHTML">All reports</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Thanksgiving (11/24/2021)</li>
+        </ol>
+    </nav>
+    <div>
+        <div class="table-responsive" style="max-width:1000px">
+            <h3>ETFs</h3>
+            
+            <table class="table">
+                <thead>
+                <tr>
+                    <th scope="col">Symbol</th>
+                    <th scope="col">Price Change</th>
+                    <th scope="col">Price Change %</th>
+                    <th scope="col">Entry Price</th>
+                    <th scope="col">Exit Price</th>
+                    <th scope="col">Stop Price</th>
+                    <th scope="col">Shares*</th>
+                    <th scope="col">Profit/Loss</th>
+                    <th scope="col">Risk/Reward Ratio</th>
+                </tr>
+                </thead>
+                <tbody>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        SPY
+                    </th>
+                    <td>1.25</td>
+                    <td>0.27</td>
+                    <td>468.19</td>
+                    <td>469.44</td>
+                    <td class="text-nowrap">462.00 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 6.19 on 11/22/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>161</td>
+                    <td>201.25</td>
+                    <td>1:0.20</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        IVV
+                    </th>
+                    <td>1.22</td>
+                    <td>0.26</td>
+                    <td>470.06</td>
+                    <td>471.28</td>
+                    <td class="text-nowrap">463.80 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 6.26 on 11/22/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>159</td>
+                    <td>193.98</td>
+                    <td>1:0.19</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        VOO
+                    </th>
+                    <td>1.06</td>
+                    <td>0.25</td>
+                    <td>430.47</td>
+                    <td>431.53</td>
+                    <td class="text-nowrap">424.78 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 5.69 on 11/22/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>175</td>
+                    <td>185.50</td>
+                    <td>1:0.19</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        DIA
+                    </th>
+                    <td>0.01</td>
+                    <td>0.00</td>
+                    <td>358.02</td>
+                    <td>358.03</td>
+                    <td class="text-nowrap">354.57 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 3.45 on 11/10/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>289</td>
+                    <td>2.89</td>
+                    <td>1:0.00</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        QQQ
+                    </th>
+                    <td>1.28</td>
+                    <td>0.32</td>
+                    <td>397.48</td>
+                    <td>398.76</td>
+                    <td class="text-nowrap">387.96 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 9.52 on 11/22/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>105</td>
+                    <td>134.40</td>
+                    <td>1:0.13</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        IWM
+                    </th>
+                    <td>0.25</td>
+                    <td>0.11</td>
+                    <td>231.33</td>
+                    <td>231.58</td>
+                    <td class="text-nowrap">226.08 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 5.25 on 11/10/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>190</td>
+                    <td>47.50</td>
+                    <td>1:0.05</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        VTWO
+                    </th>
+                    <td>0.16</td>
+                    <td>0.17</td>
+                    <td>93.47</td>
+                    <td>93.63</td>
+                    <td class="text-nowrap">91.36 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 2.11 on 11/10/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>473</td>
+                    <td>75.68</td>
+                    <td>1:0.08</td>
+                </tr>
+                
+                </tbody>
+            </table>
+
+            <div class="text-muted small text-end">
+                * Max risk in dollars / (Entry price - Stop price).
+            </div>
+            <div class="text-muted small text-end">
+                Max loss if stop price triggered is $1000.
+            </div>
+        </div>
+        
+        <h3 class="mt-3">Futures</h3>
+        
+        <div class="table-responsive" style="max-width:1000px">
+            
+            <table class="table">
+                <thead>
+                <tr>
+                    <th scope="col">Symbol</th>
+                    <th scope="col">Price Change</th>
+                    <th scope="col">Price Change %</th>
+                    <th scope="col">Entry Price</th>
+                    <th scope="col">Exit Price</th>
+                    <th scope="col">Stop Price</th>
+                    <th scope="col">Contracts*</th>
+                    <th scope="col">Profit/Loss</th>
+                    <th scope="col">Risk/Reward Ratio</th>
+                </tr>
+                </thead>
+                <tbody>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        ES=F
+                    </th>
+                    <td>10.50</td>
+                    <td>0.22</td>
+                    <td>4688.50</td>
+                    <td>4699.00</td>
+                    <td class="text-nowrap">4622.25 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 66.25 on 11/22/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>7</td>
+                    <td>3675.00</td>
+                    <td>1:0.15</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        MES=F
+                    </th>
+                    <td>10.50</td>
+                    <td>0.22</td>
+                    <td>4688.50</td>
+                    <td>4699.00</td>
+                    <td class="text-nowrap">4622.25 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 66.25 on 11/22/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>75</td>
+                    <td>3937.50</td>
+                    <td>1:0.16</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        YM=F
+                    </th>
+                    <td>-17.00</td>
+                    <td>-0.05</td>
+                    <td>35766.00</td>
+                    <td>35749.00</td>
+                    <td class="text-nowrap">35264.00 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 502.00 on 11/19/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>9</td>
+                    <td>-765.00</td>
+                    <td>1:-0.03</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        MYM=F
+                    </th>
+                    <td>-17.00</td>
+                    <td>-0.05</td>
+                    <td>35766.00</td>
+                    <td>35749.00</td>
+                    <td class="text-nowrap">35269.00 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 497.00 on 11/19/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>100</td>
+                    <td>-850.00</td>
+                    <td>1:-0.03</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        NQ=F
+                    </th>
+                    <td>54.00</td>
+                    <td>0.33</td>
+                    <td>16312.00</td>
+                    <td>16366.00</td>
+                    <td class="text-nowrap">15909.00 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 403.00 on 11/22/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>3</td>
+                    <td>3240.00</td>
+                    <td>1:0.13</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        MNQ=F
+                    </th>
+                    <td>54.00</td>
+                    <td>0.33</td>
+                    <td>16312.00</td>
+                    <td>16366.00</td>
+                    <td class="text-nowrap">15909.25 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 402.75 on 11/22/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>31</td>
+                    <td>3348.00</td>
+                    <td>1:0.13</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        RTY=F
+                    </th>
+                    <td>1.70</td>
+                    <td>0.07</td>
+                    <td>2329.30</td>
+                    <td>2331.00</td>
+                    <td class="text-nowrap">2276.30 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 53.00 on 11/10/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>9</td>
+                    <td>764.98</td>
+                    <td>1:0.03</td>
+                </tr>
+                
+                <tr>
+                    <th scope="row">
+                        <!--TODO url to https://au.finance.yahoo.com/quote/ES%3DF/history/?period1=1764028800&period2=1764201600 -->
+                        M2K=F
+                    </th>
+                    <td>1.70</td>
+                    <td>0.07</td>
+                    <td>2329.30</td>
+                    <td>2331.00</td>
+                    <td class="text-nowrap">2276.30 <span role="button" tabindex="0" data-bs-toggle="tooltip"
+                            data-bs-title="Range: 53.00 on 11/10/2021" class="link-secondary"
+                        >
+                            <i class="bi bi-info-circle"></i>
+                        </span>
+                    </td>
+                    <td>94</td>
+                    <td>798.98</td>
+                    <td>1:0.03</td>
+                </tr>
+                
+                </tbody>
+            </table>
+
+            <div class="text-muted small text-end">
+                * Max risk in dollars / ((Entry price - Stop price) x contract multiplier), rounded down.
+                Max risk is $25000 per future; 0 means one contract exceeds it.
+            </div>
+        </div>
+        
+
+        <h3 class="mt-3">Options</h3>
+        <div>
+            Work in progress...
+        </div>
+
+        
+    </div>
+
+        </main>
+    </div>
+</div>
+<script>
+    function tooltips(root) {
+        return root.querySelectorAll('[data-bs-toggle="tooltip"]');
+    }
+
+    // Runs on the first page load and again for everything htmx swaps in
+    document.addEventListener('htmx:load', function (event) {
+        tooltips(event.detail.elt).forEach(function (el) {
+            bootstrap.Tooltip.getOrCreateInstance(el);
+        });
+        markCurrentReport();
+    });
+
+    // Tooltips are drawn outside #report, so an open one would be left behind
+    function removeTooltips() {
+        tooltips(document).forEach(function (el) {
+            var tooltip = bootstrap.Tooltip.getInstance(el);
+            if (tooltip) tooltip.dispose();
+        });
+    }
+    document.addEventListener('htmx:beforeSwap', function (event) {
+        if (event.detail.target.id === 'report') removeTooltips();
+    });
+    document.addEventListener('htmx:beforeHistorySave', removeTooltips);
+
+    function markCurrentReport() {
+        document.querySelectorAll('#site-nav a').forEach(function (link) {
+            var current = link.pathname === location.pathname;
+            link.classList.toggle('active', current);
+            if (current) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+        });
+    }
+    document.addEventListener('htmx:pushedIntoHistory', markCurrentReport);
+    document.addEventListener('htmx:historyRestore', markCurrentReport);
+</script>
+</body>
+</html>
