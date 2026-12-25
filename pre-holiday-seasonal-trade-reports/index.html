@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <title>Pre Holiday Trades | Seasonal Trades</title>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"></script>
+    <style>
+        /* Below 768px the sidebar sits above the report at full width */
+        @media (min-width: 768px) {
+            .sidebar { width: 320px; }
+            #report { min-width: 0; } /* lets wide tables scroll instead of stretching the page */
+        }
+    </style>
+</head>
+<body>
+<header class="navbar bg-body-tertiary">
+    <div class="container-fluid">
+        <span class="navbar-brand">Seasonal Trades</span>
+    </div>
+</header>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Outside #report, so it stays in place while reports are swapped, including by the back button -->
+        <aside class="col-md-auto sidebar py-3 border-end" hx-get="nav.html" hx-trigger="load"></aside>
+        <main id="report" hx-history-elt class="col-md py-2">
+            
+            <h1 class="h3 mt-2">Pre Holiday Trades</h1>
+            
+            <h2 class="h5 mt-4">2026</h2>
+            <div class="table-responsive" style="max-width:700px">
+                <table class="table" style="table-layout:fixed; min-width:500px">
+                    <thead>
+                    <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Holiday</th>
+                        <th scope="col" class="text-end">ETF Profit/Loss</th>
+                        <th scope="col" class="text-end">Futures Profit/Loss</th>
+                    </tr>
+                    </thead>
+                    <tbody hx-boost="true" hx-target="#report" hx-select="#report" hx-swap="outerHTML">
+                    
+                    <tr>
+                        <td class="text-nowrap">12/24/2026</td>
+                        <td><a href="2026-12-24/">Christmas</a></td>
+                        <td class="text-end">$1,594</td>
+                        <td class="text-end">$26,893</td>
+                    </tr>
+                    
+                    </tbody>
+                </table>
+            </div>
+            
+            <h2 class="h5 mt-4">2025</h2>
+            <div class="table-responsive" style="max-width:700px">
+                <table class="table" style="table-layout:fixed; min-width:500px">
+                    <thead>
+                    <tr>
+                        <th scope="col">Date</th>
+                        <th scope="col">Holiday</th>
+                        <th scope="col" class="text-end">ETF Profit/Loss</th>
+                        <th scope="col" class="text-end">Futures Profit/Loss</th>
+                    </tr>
+                    </thead>
+                    <tbody hx-boost="true" hx-target="#report" hx-select="#report" hx-swap="outerHTML">
+                    
+                    <tr>
+                        <td class="text-nowrap">11/26/2025</td>
+                        <td><a href="2025-11-26/">Thanksgiving</a></td>
+                        <td class="text-end">$1,476</td>
+                        <td class="text-end">$40,229</td>
+                    </tr>
+                    
+                    </tbody>
+                </table>
+            </div>
+            
+            
+            <div class="text-muted small">Totals add up every trade in the report.</div>
+            
+
+        </main>
+    </div>
+</div>
+<script>
+    function tooltips(root) {
+        return root.querySelectorAll('[data-bs-toggle="tooltip"]');
+    }
+
+    // Runs on the first page load and again for everything htmx swaps in
+    document.addEventListener('htmx:load', function (event) {
+        tooltips(event.detail.elt).forEach(function (el) {
+            bootstrap.Tooltip.getOrCreateInstance(el);
+        });
+        markCurrentReport();
+    });
+
+    // Tooltips are drawn outside #report, so an open one would be left behind
+    function removeTooltips() {
+        tooltips(document).forEach(function (el) {
+            var tooltip = bootstrap.Tooltip.getInstance(el);
+            if (tooltip) tooltip.dispose();
+        });
+    }
+    document.addEventListener('htmx:beforeSwap', function (event) {
+        if (event.detail.target.id === 'report') removeTooltips();
+    });
+    document.addEventListener('htmx:beforeHistorySave', removeTooltips);
+
+    function markCurrentReport() {
+        document.querySelectorAll('#site-nav a').forEach(function (link) {
+            var current = link.pathname === location.pathname;
+            link.classList.toggle('active', current);
+            if (current) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+        });
+    }
+    document.addEventListener('htmx:pushedIntoHistory', markCurrentReport);
+    document.addEventListener('htmx:historyRestore', markCurrentReport);
+</script>
+</body>
+</html>
